@@ -5,26 +5,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Events — The State of AI for Social Good</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <nav>
-  <a class="nav-logo" href="/">AI × Social Good</a>
+  <a class="nav-logo" href="../">AI × Social Good</a>
   <ul class="nav-links">
-    <li><a href="/#domains">Domains</a></li>
-    <li><a href="/risks">Risks</a></li>
-    <li><a href="/ecosystem">Ecosystem</a></li>
-    <li><a href="/events" class="active">Events</a></li>
-    <li><a href="/learn">Learn</a></li>
+    <li><a href="../#domains">Domains</a></li>
+    <li><a href="../risks/">Risks</a></li>
+    <li><a href="../ecosystem/">Ecosystem</a></li>
+    <li><a href="../events/" class="active">Events</a></li>
+    <li><a href="../learn/">Learn</a></li>
   </ul>
-  <a class="nav-cta" href="/#nyc">Join the Hub →</a>
 </nav>
 
 <div class="page-body">
   <div class="page-header">
-    <div class="breadcrumb"><a href="/">Home</a><span>›</span>Events</div>
-    <h1 class="page-title">Upcoming <em>events</em></h1>
+    <div class="breadcrumb"><a href="../">Home</a><span>›</span>Events</div>
+    <h1 class="page-title">Field <em>events</em></h1>
     <p class="page-subtitle">Conferences, meetups, summits, and community gatherings at the intersection of AI and social impact. NYC-starred events are part of the local hub.</p>
   </div>
 
@@ -46,15 +44,11 @@
 </div>
 
 <footer>
-  <div class="footer-note">The State of AI for Social Good · <a href="/">Home</a> · <a href="https://aiforsocialimpact.substack.com/" target="_blank">AI × Social Impact Substack</a></div>
-  <div class="footer-note"><a href="/ecosystem">Ecosystem</a> · <a href="/resources">Resources</a> · <a href="/#nyc">NYC Hub</a></div>
+  <div class="footer-note">The State of AI for Social Good · <a href="../">Home</a> · <a href="https://aiforsocialimpact.substack.com/" target="_blank">AI × Social Impact Substack</a></div>
+  <div class="footer-note"><a href="../ecosystem/">Ecosystem</a> · <a href="../learn/">Learn</a> · <a href="../#nyc">NYC Hub</a></div>
 </footer>
 
 <script>
-const SUPABASE_URL = 'https://xvdkurbfxsukyxnykssy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_coMT61cOHCaGRYafmIIODw_eXyuzJ0X';
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 let allEvents = [];
@@ -63,8 +57,23 @@ let nycOnly = false;
 const today = new Date().toISOString().split('T')[0];
 
 async function init() {
-  const { data } = await db.from('events').select('*').eq('status','published').order('event_date', {ascending: true, nullsFirst: false});
-  allEvents = data || [];
+  const res = await fetch('../data/events.json');
+  const data = await res.json();
+  allEvents = (data || [])
+    .filter(e => e.status === 'published')
+    .sort((a, b) => {
+      if (!a.event_date && !b.event_date) return 0;
+      if (!a.event_date) return 1;
+      if (!b.event_date) return -1;
+      return a.event_date.localeCompare(b.event_date);
+    });
+
+  // If no upcoming events remain, default to "All events" so the table stays visible
+  const hasUpcoming = allEvents.some(e => !e.event_date || e.event_date >= today);
+  if (!hasUpcoming && allEvents.length > 0) {
+    upcomingOnly = false;
+    setBtn('allBtn', 'upcomingBtn');
+  }
 
   document.getElementById('upcomingBtn').onclick = () => { upcomingOnly = true; setBtn('upcomingBtn','allBtn'); render(); };
   document.getElementById('allBtn').onclick = () => { upcomingOnly = false; setBtn('allBtn','upcomingBtn'); render(); };
@@ -114,8 +123,8 @@ function render() {
       </div>
       <div class="event-loc${ev.nyc?' nyc':''}">${ev.nyc ? 'NYC ★' : esc(ev.location||'')}</div>`;
     return ev.url
-      ? `<a class="event-row" href="${esc(ev.url)}" target="_blank" style="${isPast ? 'opacity:.5;' : ''}">${inner}</a>`
-      : `<div class="event-row" style="${isPast ? 'opacity:.5;' : ''}">${inner}</div>`;
+      ? `<a class="event-row" href="${esc(ev.url)}" target="_blank" style="${isPast ? 'opacity:.65;' : ''}">${inner}</a>`
+      : `<div class="event-row" style="${isPast ? 'opacity:.65;' : ''}">${inner}</div>`;
   }).join('');
 }
 

@@ -5,25 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ecosystem — The State of AI for Social Good</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <nav>
-  <a class="nav-logo" href="/">AI × Social Good</a>
+  <a class="nav-logo" href="../">AI × Social Good</a>
   <ul class="nav-links">
-    <li><a href="/#domains">Domains</a></li>
-    <li><a href="/risks">Risks</a></li>
-    <li><a href="/ecosystem" class="active">Ecosystem</a></li>
-    <li><a href="/events">Events</a></li>
-    <li><a href="/learn">Learn</a></li>
+    <li><a href="../#domains">Domains</a></li>
+    <li><a href="../risks/">Risks</a></li>
+    <li><a href="../ecosystem/" class="active">Ecosystem</a></li>
+    <li><a href="../events/">Events</a></li>
+    <li><a href="../learn/">Learn</a></li>
   </ul>
-  <a class="nav-cta" href="/#nyc">Join the Hub →</a>
 </nav>
 
 <div class="page-body">
   <div class="page-header">
-    <div class="breadcrumb"><a href="/">Home</a><span>›</span>Ecosystem</div>
+    <div class="breadcrumb"><a href="../">Home</a><span>›</span>Ecosystem</div>
     <h1 class="page-title">The <em>ecosystem</em></h1>
     <p class="page-subtitle">Who funds, convenes, builds infrastructure, and shapes policy in this space. Different from the orgs doing direct work — this is the layer that determines whether the field survives.</p>
   </div>
@@ -45,15 +43,11 @@
 </div>
 
 <footer>
-  <div class="footer-note">The State of AI for Social Good · <a href="/">Home</a> · <a href="https://aiforsocialimpact.substack.com/" target="_blank">AI × Social Impact Substack</a></div>
-  <div class="footer-note"><a href="/events">Events</a> · <a href="/risks">Risks</a></div>
+  <div class="footer-note">The State of AI for Social Good · <a href="../">Home</a> · <a href="https://aiforsocialimpact.substack.com/" target="_blank">AI × Social Impact Substack</a></div>
+  <div class="footer-note"><a href="../events/">Events</a> · <a href="../risks/">Risks</a> · <a href="../learn/">Learn</a></div>
 </footer>
 
 <script>
-const SUPABASE_URL = 'https://xvdkurbfxsukyxnykssy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_coMT61cOHCaGRYafmIIODw_eXyuzJ0X';
-const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
 function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
 
 const CAT_LABELS = {
@@ -67,8 +61,9 @@ let allEntries = [];
 let activeFilter = 'all';
 
 async function init() {
-  const { data } = await db.from('ecosystem').select('*').eq('status','published');
-  allEntries = data || [];
+  const res = await fetch('../data/ecosystem.json');
+  const data = await res.json();
+  allEntries = (data || []).filter(e => e.status === 'published');
 
   document.querySelectorAll('#categoryFilters .filter-btn').forEach(btn => {
     btn.onclick = () => {
@@ -96,7 +91,6 @@ function render() {
     return;
   }
 
-  // Grouped view
   const seen = new Set();
   let html = '';
   CAT_ORDER.forEach(cat => {

@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The State of AI for Social Good</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Mono:wght@300;400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
@@ -24,12 +23,10 @@ body::before {
 
 /* ── NAV ── */
 nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; padding: 16px 40px; background: rgba(244,240,232,0.93); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-.nav-logo { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); }
+.nav-logo { font-size: 11px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase; color: var(--teal); text-decoration: none; }
 .nav-links { display: flex; gap: 28px; list-style: none; }
 .nav-links a { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--slate); text-decoration: none; transition: color 0.2s; }
 .nav-links a:hover { color: var(--teal); }
-.nav-cta { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; background: var(--teal); color: white; padding: 6px 14px; border-radius: 2px; cursor: pointer; border: none; transition: background 0.2s; }
-.nav-cta:hover { background: var(--teal-light); }
 
 /* ── HERO ── */
 .hero { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 110px 40px 56px; text-align: center; }
@@ -49,8 +46,6 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; j
 .domain-tab:hover::before, .domain-tab.active::before { transform: scaleX(1); }
 .domain-tab:hover, .domain-tab.active { color: white; border-color: var(--teal); }
 .dot { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); margin-right: 6px; position: relative; z-index: 1; vertical-align: middle; margin-bottom: 1px; }
-.suggest-tab { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; padding: 9px 16px; border: 1px dashed var(--teal); background: transparent; color: var(--teal); cursor: pointer; border-radius: 2px; transition: all 0.2s; }
-.suggest-tab:hover { background: var(--teal-muted); }
 
 /* ── DOMAIN PANEL ── */
 .domain-panel { background: var(--warm-white); border: 1px solid var(--border); border-radius: 4px; padding: 32px 40px; text-align: left; display: none; }
@@ -151,57 +146,16 @@ nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; j
 
 /* ── NYC BANNER ── */
 .nyc-band { background: var(--teal); padding: 44px 40px; }
-.nyc-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 36px; }
+.nyc-inner { max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1fr; align-items: center; gap: 20px; }
 .nyc-eyebrow { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.55); margin-bottom: 8px; }
 .nyc-title { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 300; color: white; margin-bottom: 7px; }
-.nyc-desc { font-size: 12px; color: rgba(255,255,255,0.7); max-width: 540px; line-height: 1.7; }
-.nyc-btn { font-family: 'DM Mono', monospace; font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; background: white; color: var(--teal); border: none; padding: 12px 24px; cursor: pointer; border-radius: 2px; white-space: nowrap; transition: all 0.2s; }
-.nyc-btn:hover { background: var(--paper); }
+.nyc-desc { font-size: 12px; color: rgba(255,255,255,0.7); max-width: 580px; line-height: 1.7; }
 
 /* ── FOOTER ── */
 footer { padding: 28px 40px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border); }
 .footer-note { font-size: 10px; color: var(--muted); letter-spacing: 0.04em; }
 .footer-note a { color: var(--teal); text-decoration: none; cursor: pointer; }
 .footer-note a:hover { text-decoration: underline; }
-.footer-note button { font-family: 'DM Mono', monospace; font-size: 10px; color: var(--teal); background: none; border: none; cursor: pointer; padding: 0; letter-spacing: 0.04em; }
-.footer-note button:hover { text-decoration: underline; }
-
-/* ── MODALS ── */
-.modal-backdrop { position: fixed; inset: 0; background: rgba(14,14,14,0.55); z-index: 200; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.2s; }
-.modal-backdrop.open { opacity: 1; pointer-events: all; }
-.modal { background: var(--paper); border: 1px solid var(--border); border-radius: 4px; padding: 36px; max-width: 460px; width: 90%; position: relative; transform: translateY(10px); transition: transform 0.22s ease; max-height: 90vh; overflow-y: auto; }
-.modal-backdrop.open .modal { transform: translateY(0); }
-.modal-close { position: absolute; top: 14px; right: 16px; background: none; border: none; font-size: 20px; color: var(--muted); cursor: pointer; line-height: 1; }
-.modal-close:hover { color: var(--ink); }
-.modal-eyebrow { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
-.modal-title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 300; margin-bottom: 6px; }
-.modal-title em { font-style: italic; color: var(--teal); }
-.modal-desc { font-size: 12px; color: var(--slate); line-height: 1.65; margin-bottom: 24px; }
-.form-group { margin-bottom: 16px; }
-.form-label { font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; display: block; }
-.form-label span { color: var(--rust); margin-left: 2px; }
-.form-input, .form-select, .form-textarea { width: 100%; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--ink); background: white; border: 1px solid var(--border); padding: 9px 12px; border-radius: 2px; outline: none; transition: border-color 0.18s; }
-.form-input:focus, .form-select:focus, .form-textarea:focus { border-color: var(--teal); }
-.form-textarea { resize: vertical; min-height: 80px; }
-.form-submit { width: 100%; font-family: 'DM Mono', monospace; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; background: var(--teal); color: white; border: none; padding: 12px; border-radius: 2px; cursor: pointer; transition: background 0.2s; margin-top: 8px; }
-.form-submit:hover { background: var(--teal-light); }
-.form-submit:disabled { opacity: 0.5; cursor: not-allowed; }
-.form-success { text-align: center; padding: 20px 0; }
-.form-success-icon { font-size: 32px; margin-bottom: 12px; }
-.form-success-title { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 300; margin-bottom: 8px; }
-.form-success-desc { font-size: 12px; color: var(--slate); line-height: 1.6; }
-.form-error { font-size: 11px; color: var(--rust); margin-top: 8px; }
-
-/* ── FEEDBACK SECTION ── */
-.feedback-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start; }
-.feedback-eyebrow { font-size: 9px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--teal); margin-bottom: 10px; }
-.feedback-desc { font-size: 13px; color: var(--slate); line-height: 1.8; margin-bottom: 18px; }
-.feedback-pillars { list-style: none; display: flex; flex-direction: column; gap: 10px; margin-bottom: 0; }
-.feedback-pillar { display: flex; gap: 11px; align-items: flex-start; font-size: 12px; color: var(--slate); line-height: 1.55; }
-.feedback-pillar::before { content: '—'; color: var(--teal); flex-shrink: 0; margin-top: 1px; }
-.feedback-form-wrap { background: var(--warm-white); border: 1px solid var(--border); border-radius: 4px; padding: 28px 30px; }
-.feedback-form-title { font-family: 'Fraunces', serif; font-size: 17px; font-weight: 300; margin-bottom: 18px; color: var(--ink); }
-.feedback-form-title em { font-style: italic; color: var(--teal); }
 
 /* ── ANIMATIONS ── */
 @keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
@@ -214,7 +168,6 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
 
   nav { padding: 12px 16px; }
   .nav-links { display: none; }
-  .nav-cta { font-size: 9px; padding: 5px 10px; }
 
   .hero { padding: 72px 16px 36px; }
   .hero-desc { font-size: 13px; margin-bottom: 36px; }
@@ -261,9 +214,6 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
   .event-date-col { padding-right: 12px; }
   .event-loc { display: none; }
 
-  .feedback-inner { grid-template-columns: 1fr; gap: 28px; }
-  .feedback-form-wrap { padding: 20px; }
-
   footer { padding: 20px 16px; flex-direction: column; gap: 8px; text-align: center; }
 }
 </style>
@@ -271,7 +221,7 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
 <body>
 
 <nav>
-  <div class="nav-logo">AI × Social Good</div>
+  <a class="nav-logo" href="./">AI × Social Good</a>
   <ul class="nav-links">
     <li><a href="#domains">Domains</a></li>
     <li><a href="#field">Field Intelligence</a></li>
@@ -280,7 +230,6 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
     <li><a href="#events">Events</a></li>
     <li><a href="#nyc">NYC Hub</a></li>
   </ul>
-  <button class="nav-cta" onclick="openModal('hub-modal')">Join the Hub →</button>
 </nav>
 
 <!-- HERO -->
@@ -303,7 +252,7 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
 <div class="section-wrap fade-in" id="field">
   <div class="section-head">
     <h2 class="section-title">Field <em>intelligence</em></h2>
-    <a class="see-all" href="/learn">View all resources →</a>
+    <a class="see-all" href="learn/">View all resources →</a>
   </div>
   <div class="framework-box">
     <div class="framework-box-eyebrow">SSIR Framework · 2024</div>
@@ -318,7 +267,7 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
   </div>
   <div class="card-grid-3" id="resourceCards" style="margin-bottom:14px;"></div>
   <!-- Field guide teaser -->
-  <a href="/learn#field-guide" style="display:block; margin-top:28px; padding:16px 20px; border:1px solid var(--border); border-left:3px solid var(--teal); background:var(--warm-white); border-radius:3px; text-decoration:none; color:inherit; transition:all .18s;" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderLeftColor='var(--teal)';this.style.borderTopColor='var(--border)';this.style.borderRightColor='var(--border)';this.style.borderBottomColor='var(--border)'">
+  <a href="learn/#field-guide" style="display:block; margin-top:28px; padding:16px 20px; border:1px solid var(--border); border-left:3px solid var(--teal); background:var(--warm-white); border-radius:3px; text-decoration:none; color:inherit; transition:all .18s;" onmouseover="this.style.borderColor='var(--teal)'" onmouseout="this.style.borderLeftColor='var(--teal)';this.style.borderTopColor='var(--border)';this.style.borderRightColor='var(--border)';this.style.borderBottomColor='var(--border)'">
     <div style="font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);margin-bottom:5px;">Field Guide</div>
     <div style="font-family:'Fraunces',serif;font-size:16px;font-weight:300;color:var(--ink);margin-bottom:4px;">Not sure which AI fits your problem?</div>
     <div style="font-size:11px;color:var(--slate);">Six problem shapes mapped to the AI method that fits — with real-world deployments for each. → <span style="color:var(--teal);">See the field guide</span></div>
@@ -327,7 +276,7 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
   <div style="margin-top:24px; padding-top:20px; border-top:1px solid var(--border);">
     <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:16px;">
       <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--muted);">Where we search — news, newsletters, communities & primary sources</div>
-      <a class="see-all" href="/learn" style="font-size:9px; padding:4px 10px;">All resources →</a>
+      <a class="see-all" href="learn/" style="font-size:9px; padding:4px 10px;">All resources →</a>
     </div>
     <div style="display:grid; grid-template-columns: repeat(3,1fr); gap:10px;" id="learnCards"></div>
   </div>
@@ -339,7 +288,7 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
 <div class="section-wrap fade-in" id="risks">
   <div class="section-head">
     <h2 class="section-title">The <em>real risks</em></h2>
-    <a class="see-all" href="/risks">Full risk analysis →</a>
+    <a class="see-all" href="risks/">Full risk analysis →</a>
   </div>
   <p style="font-size:13px; color:var(--slate); max-width:640px; line-height:1.75; margin-bottom:24px;">A site about AI for social good that doesn't name the harms is a brochure, not a field resource. These six categories are documented, active, and inadequately addressed.</p>
   <div class="risks-grid">
@@ -358,7 +307,7 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
 <div class="section-wrap fade-in" id="ecosystem">
   <div class="section-head">
     <h2 class="section-title">The <em>ecosystem</em></h2>
-    <a class="see-all" href="/ecosystem">Full ecosystem map →</a>
+    <a class="see-all" href="ecosystem/">Full ecosystem map →</a>
   </div>
   <p style="font-size:13px; color:var(--slate); max-width:640px; line-height:1.75; margin-bottom:24px;">Who funds, convenes, builds infrastructure, and shapes policy in this space. Different from the orgs doing direct work — this is the layer that determines whether the field survives.</p>
   <div id="ecosystemSection"></div>
@@ -369,53 +318,10 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
 <!-- EVENTS -->
 <div class="section-wrap fade-in" id="events">
   <div class="section-head">
-    <h2 class="section-title">Upcoming <em>events</em></h2>
-    <a class="see-all" href="/events">All events →</a>
+    <h2 class="section-title" id="eventsHeading">Upcoming <em>events</em></h2>
+    <a class="see-all" href="events/">All events →</a>
   </div>
   <div class="events-list" id="eventsList"></div>
-</div>
-
-<div class="divider"></div>
-
-<!-- FEEDBACK -->
-<div class="section-wrap fade-in" id="feedback">
-  <div class="feedback-inner">
-    <div>
-      <div class="feedback-eyebrow">Living document</div>
-      <h2 class="section-title" style="margin-bottom:18px;">Help <em>build this</em></h2>
-      <p class="feedback-desc">This is research — not a finished product. No single person or team has the full picture of how AI is actually being deployed for social good, what's failing quietly, or what's working without press coverage.</p>
-      <p class="feedback-desc" style="margin-bottom:22px;">We believe the field gets better when practitioners, funders, technologists, and community members build it together. If you know something we don't, we want to hear it.</p>
-      <ul class="feedback-pillars">
-        <li class="feedback-pillar">A deployment we haven't mapped — something actually running in the field</li>
-        <li class="feedback-pillar">A caution we're glossing over or getting wrong</li>
-        <li class="feedback-pillar">An organization, funder, or ecosystem player we missed</li>
-        <li class="feedback-pillar">A resource that changed how you think about this work</li>
-        <li class="feedback-pillar">Something that doesn't fit any of the above — send it anyway</li>
-      </ul>
-    </div>
-    <div class="feedback-form-wrap">
-      <div class="feedback-form-title">Share what <em>you know</em></div>
-      <div id="feedbackFormBody">
-        <div class="form-group">
-          <label class="form-label">Your message <span>*</span></label>
-          <textarea class="form-textarea" id="fbMessage" placeholder="What do you know that we don't?" rows="5"></textarea>
-        </div>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px;">
-          <div class="form-group">
-            <label class="form-label">Name <span style="color:var(--muted);font-size:9px;">(optional)</span></label>
-            <input class="form-input" id="fbName" type="text" placeholder="Your name">
-          </div>
-          <div class="form-group">
-            <label class="form-label">Email <span style="color:var(--muted);font-size:9px;">(optional)</span></label>
-            <input class="form-input" id="fbEmail" type="email" placeholder="your@email.com">
-          </div>
-        </div>
-        <div id="fbError" class="form-error" style="display:none;"></div>
-        <button class="form-submit" id="fbSubmit" onclick="submitFeedback()">Send feedback →</button>
-        <p style="font-size:10px;color:var(--muted);margin-top:12px;line-height:1.6;">Your feedback goes directly to the research team. We read everything. We won't spam you.</p>
-      </div>
-    </div>
-  </div>
 </div>
 
 <!-- NYC BANNER -->
@@ -426,316 +332,22 @@ footer { padding: 28px 40px; display: flex; justify-content: space-between; alig
       <div class="nyc-title">AI × Social Good — New York City</div>
       <p class="nyc-desc">A gathering point for AI practitioners, social impact organizations, and funders in NYC who want to do this work seriously. Global resource. Local community. Built on honest field intelligence, not press releases.</p>
     </div>
-    <button class="nyc-btn" onclick="openModal('hub-modal')">Join the Hub →</button>
   </div>
 </div>
 
 <footer>
   <div class="footer-note">The State of AI for Social Good · Curated by <a href="https://www.linkedin.com/in/angelaonwahng" target="_blank">Angela</a> · <a href="https://aiforsocialimpact.substack.com/" target="_blank">AI × Social Impact Substack</a> · NYC</div>
   <div class="footer-note">
-    <a href="#feedback">Share feedback</a> ·
-    <button onclick="openModal('org-modal')">Suggest an org</button> ·
-    <button onclick="openModal('event-modal')">Submit an event</button> ·
-    <button onclick="openModal('resource-modal')">Share a resource</button>
+    <a href="ecosystem/">Ecosystem</a> ·
+    <a href="events/">Events</a> ·
+    <a href="learn/">Learn</a> ·
+    <a href="risks/">Risks</a>
   </div>
 </footer>
 
-<!-- ── MODALS ─────────────────────────────────────────────────────────── -->
-
-<!-- HUB SIGNUP -->
-<div class="modal-backdrop" id="hub-modal" onclick="closeOnBackdrop(event,'hub-modal')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('hub-modal')">×</button>
-    <div id="hub-modal-body">
-      <div class="modal-eyebrow">NYC Hub</div>
-      <h2 class="modal-title">Join the <em>community</em></h2>
-      <p class="modal-desc">Get updates on events, new field intelligence, and opportunities to connect with practitioners, funders, and technologists in New York City.</p>
-      <form onsubmit="submitHub(event)">
-        <div class="form-group">
-          <label class="form-label">Name</label>
-          <input class="form-input" type="text" id="hub-name" placeholder="Your name">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Email <span>*</span></label>
-          <input class="form-input" type="email" id="hub-email" placeholder="you@example.com" required>
-        </div>
-        <button class="form-submit" type="submit">Join the Hub →</button>
-        <div class="form-error" id="hub-error" style="display:none;"></div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- SUGGEST AN ORG -->
-<div class="modal-backdrop" id="org-modal" onclick="closeOnBackdrop(event,'org-modal')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('org-modal')">×</button>
-    <div id="org-modal-body">
-      <div class="modal-eyebrow">Community contribution</div>
-      <h2 class="modal-title">Suggest an <em>organization</em></h2>
-      <p class="modal-desc">Know an org doing serious AI for social good work? Share it. Angela reviews submissions and publishes what meets the bar.</p>
-      <form onsubmit="submitForm(event,'org-modal','organization')">
-        <div class="form-group">
-          <label class="form-label">Organization name <span>*</span></label>
-          <input class="form-input" type="text" name="name" placeholder="e.g. DataKind" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Website URL <span>*</span></label>
-          <input class="form-input" type="url" name="url" placeholder="https://" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">What are they doing with AI?</label>
-          <textarea class="form-textarea" name="description" placeholder="What problem, what approach, what evidence of impact?"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Domain</label>
-          <select class="form-select" name="domain">
-            <option value="">— Select a domain —</option>
-            <option>Climate</option><option>Health</option><option>Ocean & Water</option>
-            <option>Food & Agriculture</option><option>Economic Equity</option>
-            <option>Education</option><option>Humanitarian</option><option>Energy</option><option>Other</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Evidence tier</label>
-          <select class="form-select" name="evidence_tier">
-            <option value="">— How far along? —</option>
-            <option value="deployed">Deployed at scale</option>
-            <option value="pilot">Pilot / limited deployment</option>
-            <option value="research">Research / proof of concept</option>
-            <option value="proposed">Proposed / concept stage</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Your email (optional)</label>
-          <input class="form-input" type="email" name="submitter_email" placeholder="In case we have questions">
-        </div>
-        <button class="form-submit" type="submit">Submit for review →</button>
-        <div class="form-error" id="org-error" style="display:none;"></div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- SUBMIT AN EVENT -->
-<div class="modal-backdrop" id="event-modal" onclick="closeOnBackdrop(event,'event-modal')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('event-modal')">×</button>
-    <div id="event-modal-body">
-      <div class="modal-eyebrow">Community contribution</div>
-      <h2 class="modal-title">Submit an <em>event</em></h2>
-      <p class="modal-desc">Conferences, meetups, workshops — anything worth putting on the radar for AI + social good practitioners.</p>
-      <form onsubmit="submitForm(event,'event-modal','event')">
-        <div class="form-group">
-          <label class="form-label">Event name <span>*</span></label>
-          <input class="form-input" type="text" name="name" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Event URL <span>*</span></label>
-          <input class="form-input" type="url" name="url" placeholder="https://" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Date</label>
-          <input class="form-input" type="date" name="event_date">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Location</label>
-          <input class="form-input" type="text" name="location" placeholder="City, Country or Virtual">
-        </div>
-        <div class="form-group">
-          <label class="form-label">Format</label>
-          <select class="form-select" name="format">
-            <option value="">—</option>
-            <option value="in-person">In person</option>
-            <option value="virtual">Virtual</option>
-            <option value="hybrid">Hybrid</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Description</label>
-          <textarea class="form-textarea" name="description" placeholder="What is it? Who is it for?"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Your email (optional)</label>
-          <input class="form-input" type="email" name="submitter_email">
-        </div>
-        <button class="form-submit" type="submit">Submit for review →</button>
-        <div class="form-error" id="event-error" style="display:none;"></div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- SHARE A RESOURCE -->
-<div class="modal-backdrop" id="resource-modal" onclick="closeOnBackdrop(event,'resource-modal')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('resource-modal')">×</button>
-    <div id="resource-modal-body">
-      <div class="modal-eyebrow">Community contribution</div>
-      <h2 class="modal-title">Share a <em>resource</em></h2>
-      <p class="modal-desc">A report, framework, newsletter, dataset, or tool worth adding to the field library.</p>
-      <form onsubmit="submitForm(event,'resource-modal','resource')">
-        <div class="form-group">
-          <label class="form-label">Title <span>*</span></label>
-          <input class="form-input" type="text" name="title" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">URL <span>*</span></label>
-          <input class="form-input" type="url" name="url" placeholder="https://" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Type</label>
-          <select class="form-select" name="resource_type">
-            <option value="">—</option>
-            <option value="research">Research / paper</option>
-            <option value="framework">Framework / guide</option>
-            <option value="report">Report</option>
-            <option value="journalism">Journalism</option>
-            <option value="newsletter">Newsletter</option>
-            <option value="podcast">Podcast</option>
-            <option value="tool">Tool / dataset</option>
-            <option value="course">Course</option>
-          </select>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Why does this belong here?</label>
-          <textarea class="form-textarea" name="description" placeholder="What makes it worth reading for this field?"></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Your email (optional)</label>
-          <input class="form-input" type="email" name="submitter_email">
-        </div>
-        <button class="form-submit" type="submit">Submit for review →</button>
-        <div class="form-error" id="resource-error" style="display:none;"></div>
-      </form>
-    </div>
-  </div>
-</div>
-
-<!-- SUGGEST A DOMAIN -->
-<div class="modal-backdrop" id="domain-modal" onclick="closeOnBackdrop(event,'domain-modal')">
-  <div class="modal">
-    <button class="modal-close" onclick="closeModal('domain-modal')">×</button>
-    <div id="domain-modal-body">
-      <div class="modal-eyebrow">Domain suggestion</div>
-      <h2 class="modal-title">Suggest a <em>domain</em></h2>
-      <p class="modal-desc">Working in an area not listed? We're building out coverage. Tell us what's missing and what's happening in it.</p>
-      <form onsubmit="submitForm(event,'domain-modal','organization')">
-        <div class="form-group">
-          <label class="form-label">Domain name <span>*</span></label>
-          <input class="form-input" type="text" name="name" placeholder="e.g. Criminal Justice Reform, Mental Health" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label">What AI work is happening here?</label>
-          <textarea class="form-textarea" name="description" placeholder="Key organizations, use cases, state of evidence..."></textarea>
-        </div>
-        <div class="form-group">
-          <label class="form-label">Your email (optional)</label>
-          <input class="form-input" type="email" name="submitter_email">
-        </div>
-        <button class="form-submit" type="submit">Send suggestion →</button>
-        <div class="form-error" id="domain-error" style="display:none;"></div>
-      </form>
-    </div>
-  </div>
-</div>
-
 <script>
-const SUPABASE_URL = 'https://xvdkurbfxsukyxnykssy.supabase.co';
-const SUPABASE_KEY = 'sb_publishable_coMT61cOHCaGRYafmIIODw_eXyuzJ0X';
-const { createClient } = supabase;
-const db = createClient(SUPABASE_URL, SUPABASE_KEY);
-
 // ── UTIL ─────────────────────────────────────────────────────────────────────
 function esc(s) { return String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-// ── FEEDBACK ──────────────────────────────────────────────────────────────────
-async function submitFeedback() {
-  const message = document.getElementById('fbMessage').value.trim();
-  const errEl = document.getElementById('fbError');
-  errEl.style.display = 'none';
-  if (!message) { errEl.textContent = 'Please add a message before sending.'; errEl.style.display = 'block'; return; }
-  const btn = document.getElementById('fbSubmit');
-  btn.disabled = true; btn.textContent = 'Sending…';
-  const { error } = await db.from('feedback').insert({
-    message,
-    name: document.getElementById('fbName').value.trim() || null,
-    email: document.getElementById('fbEmail').value.trim() || null,
-    page: 'homepage',
-  });
-  if (error) {
-    errEl.textContent = 'Something went wrong — try again or email us directly.';
-    errEl.style.display = 'block';
-    btn.disabled = false; btn.textContent = 'Send feedback →';
-    return;
-  }
-  document.getElementById('feedbackFormBody').innerHTML = `
-    <div class="form-success">
-      <div class="form-success-icon">✦</div>
-      <div class="form-success-title">Thank you for <em>contributing</em></div>
-      <p class="form-success-desc">We read every submission. The field gets better when more people share what they actually know — thank you for being part of that.</p>
-    </div>`;
-}
-
-// ── MODALS ────────────────────────────────────────────────────────────────────
-function openModal(id) { document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
-function closeModal(id) { document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
-function closeOnBackdrop(e, id) { if (e.target === e.currentTarget) closeModal(id); }
-document.addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open')); document.body.style.overflow=''; });
-
-// ── HUB SIGNUP ────────────────────────────────────────────────────────────────
-async function submitHub(e) {
-  e.preventDefault();
-  const btn = e.target.querySelector('button[type=submit]');
-  btn.disabled = true; btn.textContent = 'Submitting…';
-  const name = document.getElementById('hub-name').value;
-  const email = document.getElementById('hub-email').value;
-  const errEl = document.getElementById('hub-error');
-  errEl.style.display = 'none';
-
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/signups`, {
-    method: 'POST',
-    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ name, email, source: 'hub' }),
-  });
-
-  if (res.ok || res.status === 201) {
-    document.getElementById('hub-modal-body').innerHTML = `<div class="form-success"><div class="form-success-icon">✓</div><div class="form-success-title">You're in.</div><div class="form-success-desc">We'll be in touch with events and field updates. See you in NYC.</div></div>`;
-  } else {
-    btn.disabled = false; btn.textContent = 'Join the Hub →';
-    errEl.textContent = 'Something went wrong. Try again or email directly.';
-    errEl.style.display = 'block';
-  }
-}
-
-// ── SUBMISSION FORMS ──────────────────────────────────────────────────────────
-async function submitForm(e, modalId, type) {
-  e.preventDefault();
-  const form = e.target;
-  const btn = form.querySelector('button[type=submit]');
-  btn.disabled = true; btn.textContent = 'Submitting…';
-  const errEl = document.getElementById(modalId.replace('-modal', '-error'));
-  errEl.style.display = 'none';
-
-  const data = {};
-  new FormData(form).forEach((v, k) => { if (k !== 'submitter_email' && v) data[k] = v; });
-  const email = form.querySelector('[name=submitter_email]')?.value || null;
-
-  const res = await fetch(`${SUPABASE_URL}/rest/v1/submissions`, {
-    method: 'POST',
-    headers: { 'apikey': SUPABASE_KEY, 'Authorization': `Bearer ${SUPABASE_KEY}`, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
-    body: JSON.stringify({ submission_type: type, submitted_data: data, submitter_email: email }),
-  });
-
-  if (res.ok || res.status === 201) {
-    const bodyId = modalId.replace('-modal', '-modal-body');
-    document.getElementById(bodyId).innerHTML = `<div class="form-success"><div class="form-success-icon">✓</div><div class="form-success-title">Received.</div><div class="form-success-desc">Thanks for contributing. Angela reviews submissions and publishes what meets the bar — usually within a week.</div></div>`;
-  } else {
-    btn.disabled = false; btn.textContent = 'Submit for review →';
-    errEl.textContent = 'Something went wrong. Try again shortly.';
-    errEl.style.display = 'block';
-  }
-}
 
 // ── DOMAIN PANELS ─────────────────────────────────────────────────────────────
 const DOMAIN_LABELS = {
@@ -749,15 +361,22 @@ const ALL_DOMAINS = ['climate','health','ocean','food','equity','education','hum
 let domainsData = {}, panelItemsData = {}, activeDomain = 'climate';
 
 async function loadDomains() {
-  const [{ data: domains }, { data: items }] = await Promise.all([
-    db.from('domains').select('*').eq('status','published'),
-    db.from('domain_panel_items').select('*').eq('status','published').order('sort_order'),
+  const [domains, items] = await Promise.all([
+    fetch('./data/domains.json').then(r => r.json()),
+    fetch('./data/domain_panel_items.json').then(r => r.json()),
   ]);
-  (domains||[]).forEach(d => domainsData[d.slug] = d);
-  (items||[]).forEach(i => {
-    if (!panelItemsData[i.domain_slug]) panelItemsData[i.domain_slug] = { tried:[], caution:[], open:[] };
-    panelItemsData[i.domain_slug][i.column_type].push(i);
-  });
+  (domains||[])
+    .filter(d => d.status === 'published')
+    .forEach(d => domainsData[d.slug] = d);
+  (items||[])
+    .filter(i => i.status === 'published')
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
+    .forEach(i => {
+      if (!panelItemsData[i.domain_slug]) panelItemsData[i.domain_slug] = { tried:[], caution:[], open:[] };
+      if (panelItemsData[i.domain_slug][i.column_type]) {
+        panelItemsData[i.domain_slug][i.column_type].push(i);
+      }
+    });
   renderDomainTabs();
   renderDomainPanel(activeDomain);
 }
@@ -773,11 +392,6 @@ function renderDomainTabs() {
     btn.innerHTML = `<span><span class="dot"></span>${DOMAIN_LABELS[slug]}</span>`;
     row.appendChild(btn);
   });
-  const suggest = document.createElement('button');
-  suggest.className = 'suggest-tab';
-  suggest.onclick = () => openModal('domain-modal');
-  suggest.textContent = '+ Suggest a domain';
-  row.appendChild(suggest);
 }
 
 function showDomain(slug, btn) {
@@ -815,14 +429,17 @@ function renderDomainPanel(slug) {
         <div><div class="col-label caution">Honest cautions</div>${itemHTML(items.caution.slice(0,4),' warn')}</div>
         <div><div class="col-label open">Open questions</div>${itemHTML(items.open.slice(0,4),' q')}</div>
       </div>
-      <div class="panel-footer"><a class="panel-link" href="/domains/${slug}">Full ${label.toLowerCase()} domain →</a></div>
+      <div class="panel-footer"><a class="panel-link" href="domains/${slug}/">Full ${label.toLowerCase()} domain →</a></div>
     </div>`;
 }
 
 // ── RESOURCES ─────────────────────────────────────────────────────────────────
 async function loadResources() {
-  const { data } = await db.from('resources').select('*').eq('status','published').eq('featured',true).limit(6);
-  document.getElementById('resourceCards').innerHTML = (data||[]).map(r => {
+  const all = (await fetch('./data/resources.json').then(r => r.json()) || [])
+    .filter(r => r.status === 'published');
+
+  const featured = all.filter(r => r.featured === true).slice(0, 6);
+  document.getElementById('resourceCards').innerHTML = featured.map(r => {
     const isRisk = (r.tags||[]).some(t => ['Bias','Accountability','Failures'].includes(t));
     return `<a class="resource-card" href="${esc(r.url||'#')}" target="_blank">
       ${r.year ? `<div class="card-year">${r.year}</div>` : ''}
@@ -833,7 +450,7 @@ async function loadResources() {
     </a>`;
   }).join('');
 
-  const { data: sources } = await db.from('resources').select('*').eq('status','published').eq('featured',false).limit(24);
+  const sources = all.filter(r => !r.featured).slice(0, 24);
   const groups = [
     { label:'Primary sources & field intelligence', types:['summit','grants','funder','institute','journal','platform','education','news','career'] },
     { label:'Philanthropy & giving',                 types:['report','giving'] },
@@ -842,7 +459,7 @@ async function loadResources() {
   ];
   let html = '';
   groups.forEach(g => {
-    const items = (sources||[]).filter(s => g.types.includes(s.resource_type));
+    const items = sources.filter(s => g.types.includes(s.resource_type));
     if (!items.length) return;
     html += `<div style="font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);padding:6px 0;border-bottom:1px solid var(--border);grid-column:1/-1;margin-top:8px;">${esc(g.label)}</div>`;
     html += items.map(s => `<a class="learn-card" href="${esc(s.url||'#')}" target="_blank"><div class="learn-medium">${esc(s.resource_type||'')}</div><div class="learn-name">${esc(s.title)}</div></a>`).join('');
@@ -852,10 +469,12 @@ async function loadResources() {
 
 // ── ECOSYSTEM ─────────────────────────────────────────────────────────────────
 async function loadEcosystem() {
-  const { data } = await db.from('ecosystem').select('*').eq('status','published').order('ecosystem_category');
+  const data = (await fetch('./data/ecosystem.json').then(r => r.json()) || [])
+    .filter(e => e.status === 'published')
+    .sort((a, b) => (a.ecosystem_category || '').localeCompare(b.ecosystem_category || ''));
   const CAT_LABELS = { funder:'Funders', convener:'Conveners & Field-builders', 'field-builder':'Conveners & Field-builders', governance:'Governance & Ethics', vc:'Venture & Growth' };
   const seen = new Set(); let html = '';
-  (data||[]).forEach(e => {
+  data.forEach(e => {
     const label = CAT_LABELS[e.ecosystem_category] || e.ecosystem_category;
     if (!seen.has(label)) {
       seen.add(label);
@@ -876,8 +495,22 @@ async function loadEcosystem() {
 // ── EVENTS ────────────────────────────────────────────────────────────────────
 async function loadEvents() {
   const today = new Date().toISOString().split('T')[0];
-  const { data } = await db.from('events').select('*').eq('status','published').or(`event_date.gte.${today},event_date.is.null`).order('event_date',{ascending:true,nullsFirst:false});
-  document.getElementById('eventsList').innerHTML = (data||[]).map(ev => {
+  const all = (await fetch('./data/events.json').then(r => r.json()) || [])
+    .filter(e => e.status === 'published')
+    .sort((a, b) => {
+      if (!a.event_date && !b.event_date) return 0;
+      if (!a.event_date) return 1;
+      if (!b.event_date) return -1;
+      return a.event_date.localeCompare(b.event_date);
+    });
+
+  let display = all.filter(ev => !ev.event_date || ev.event_date >= today);
+  if (display.length === 0 && all.length > 0) {
+    display = all;
+    document.getElementById('eventsHeading').innerHTML = 'Field <em>events</em>';
+  }
+
+  document.getElementById('eventsList').innerHTML = display.map(ev => {
     let day='🔔', month='Ongoing';
     if (ev.event_date) {
       const d = new Date(ev.event_date+'T00:00:00');

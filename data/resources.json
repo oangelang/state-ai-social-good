@@ -1,0 +1,432 @@
+[
+  {
+    "id": "6100f6c9-bf66-4f99-9593-374dfd922f81",
+    "title": "80,000 Hours",
+    "resource_type": "career",
+    "year": null,
+    "description": "Career and research guidance for high-impact AI work.",
+    "url": "https://80000hours.org",
+    "tags": [
+      "Career",
+      "Research"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "2734e7fa-e67e-4937-a010-06d870a1f385",
+    "title": "AI for Humanity \u2014 Fast Forward",
+    "resource_type": "report",
+    "year": 2025,
+    "description": "Full playbook, grantmaking tools, 2025 report, and The Philanthropic Reset white paper on digital fragility of the sector.",
+    "url": "https://aiforhumanity.ffwd.org",
+    "tags": [
+      "Philanthropy",
+      "Playbook"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": true,
+    "featured": true,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "16a90b30-1e33-4346-bac9-7b9e2e51f8d9",
+    "title": "AI for Impact Newsletter",
+    "resource_type": "newsletter",
+    "year": null,
+    "description": "Newsletter covering AI for impact. Active 2026.",
+    "url": "https://impactai.beehiiv.com",
+    "tags": [
+      "Newsletter"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "5d68acf0-ff8e-47cf-98a2-5ab5029f1698",
+    "title": "AI for Social Impact Textbook",
+    "resource_type": "framework",
+    "year": null,
+    "description": "A course at Carnegie Mellon that focuses on AI for Social Impact with case studies and methods",
+    "url": "https://ai4sibook.org/",
+    "tags": null,
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": false,
+    "featured": false,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-27 20:18:58.249551+00"
+  },
+  {
+    "id": "ac416c55-0750-4807-a5b9-7934f6a5a559",
+    "title": "AI Now Institute",
+    "resource_type": "institute",
+    "year": null,
+    "description": "The most rigorous independent research on AI's social harms. Annual reports are definitive on bias, labor, surveillance, accountability.",
+    "url": "https://ainowinstitute.org",
+    "tags": [
+      "Bias",
+      "Accountability"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": true,
+    "featured": true,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "6fec2559-c03c-4b06-9824-bfe58c7a11c1",
+    "title": "Anthropic Newsroom",
+    "resource_type": "news",
+    "year": null,
+    "description": "AI safety and policy news from Anthropic.",
+    "url": "https://anthropic.com/news",
+    "tags": [
+      "AI Safety",
+      "Policy"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "8d962b72-a851-46c3-89b0-5fa6f15b4046",
+    "title": "Coefficient Giving",
+    "resource_type": "giving",
+    "year": null,
+    "description": "Effective giving platform for tech-focused social impact.",
+    "url": "https://coefficientgiving.org",
+    "tags": [
+      "Giving"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "25b55c90-18a0-40a7-bb0a-8b8a36bfc1c4",
+    "title": "data.org",
+    "resource_type": "platform",
+    "year": null,
+    "description": "Platform for data science in service of humanity.",
+    "url": "https://data.org",
+    "tags": [
+      "Data for Good"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "ac4311c2-c388-4b9c-9da8-9417880280f2",
+    "title": "Good Tech Together",
+    "resource_type": "summit",
+    "year": null,
+    "description": "Summit bringing together tech and social good practitioners.",
+    "url": "https://www.goodtechtogether.org/summit",
+    "tags": [
+      "Summit"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "aff9b85c-2e08-4a2e-bd3a-a2cbf0b39aa2",
+    "title": "Google.org Impact Challenges",
+    "resource_type": "grants",
+    "year": null,
+    "description": "Grants + deployments from Google's social impact arm.",
+    "url": "https://impactchallenge.withgoogle.com",
+    "tags": [
+      "Grants",
+      "Deployments"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "a0d1c463-251a-465a-97ae-d9f347f85081",
+    "title": "Humanitarian AI Today",
+    "resource_type": "podcast",
+    "year": null,
+    "description": "Podcast on AI in humanitarian contexts.",
+    "url": "https://www.linkedin.com/company/humanitarian-ai-today/",
+    "tags": [
+      "Podcast",
+      "Humanitarian"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "3740e1c1-7587-4fae-b9a0-de6aa252ae90",
+    "title": "Humanity AI",
+    "resource_type": "coalition",
+    "year": null,
+    "description": "Coalition uniting philanthropy for a more human AI future.",
+    "url": "https://humanityai.ai",
+    "tags": [
+      "Coalition"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "20d06cef-dc38-42fb-a83a-5f788175190b",
+    "title": "ITU AI for Good",
+    "resource_type": "summit",
+    "year": null,
+    "description": "Summit + news hub for global AI for good activity.",
+    "url": "https://aiforgood.itu.int",
+    "tags": [
+      "Summit",
+      "News"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "5d185306-15c5-4289-b60c-3db22780cff5",
+    "title": "Mapping the Landscape of AI-Powered Nonprofits",
+    "resource_type": "research",
+    "year": 2024,
+    "description": "The foundational 2024 SSIR framework. Starting point for any serious field analysis.",
+    "url": "https://ssir.org/articles/entry/ai-powered-nonprofits-landscape",
+    "tags": [
+      "Framework",
+      "Nonprofits"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": true,
+    "featured": true,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "0eb1e79c-f264-4e60-bcfb-7d88d1b30c77",
+    "title": "NIST AI Risk Management Framework",
+    "resource_type": "framework",
+    "year": 2023,
+    "description": "The authoritative US framework for managing AI risk. Increasingly required by funders and procurement.",
+    "url": "https://nist.gov/artificial-intelligence",
+    "tags": [
+      "Framework",
+      "Governance"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": true,
+    "featured": true,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "086691cf-6274-4e57-927b-71040240239b",
+    "title": "Patrick J. McGovern Foundation",
+    "resource_type": "funder",
+    "year": null,
+    "description": "Funder publications and field intelligence on AI for social good.",
+    "url": "https://mcgovern.org",
+    "tags": [
+      "Funder",
+      "Publications"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "aaca8d3f-990f-415c-b279-c2108e4dc2e5",
+    "title": "Renaissance Philanthropy",
+    "resource_type": "funder",
+    "year": null,
+    "description": "Philanthropy VC for the social sector.",
+    "url": "https://renaissance.org",
+    "tags": [
+      "Philanthropy"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "c968c91d-190f-4712-a779-eec422700305",
+    "title": "Rest of World",
+    "resource_type": "journalism",
+    "year": null,
+    "description": "The only publication covering tech's impact on the Global South seriously. Essential for any work claiming to be global.",
+    "url": "https://restofworld.org",
+    "tags": [
+      "Global South",
+      "Equity"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": true,
+    "featured": true,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "9679f11f-22fb-4007-86c2-9789aec3cbf7",
+    "title": "Stanford HAI",
+    "resource_type": "institute",
+    "year": null,
+    "description": "Research institute at the intersection of AI and humanity.",
+    "url": "https://hai.stanford.edu",
+    "tags": [
+      "Research"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "1185cdf9-5e24-4b9e-86c8-9139ac37d87e",
+    "title": "Stanford Social Innovation Review",
+    "resource_type": "journal",
+    "year": null,
+    "description": "Research and analysis at the intersection of business and social impact.",
+    "url": "https://ssir.org",
+    "tags": [
+      "Research",
+      "Analysis"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "7366d6b7-ba70-4071-8603-f888844adecd",
+    "title": "TechChange",
+    "resource_type": "education",
+    "year": null,
+    "description": "EdTech and social good learning platform.",
+    "url": "https://techchange.org",
+    "tags": [
+      "EdTech",
+      "Social Good"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": null,
+    "featured": null,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  },
+  {
+    "id": "fa28d977-0e4c-4118-acf1-d681b631cb22",
+    "title": "The Markup",
+    "resource_type": "journalism",
+    "year": null,
+    "description": "The best source for documented real-world AI failure cases with receipts. Where the field's cautionary tales actually get written up.",
+    "url": "https://themarkup.org",
+    "tags": [
+      "Failures",
+      "Accountability"
+    ],
+    "audience": null,
+    "domain_tags": null,
+    "is_critical": true,
+    "featured": true,
+    "status": "published",
+    "last_validated": null,
+    "validation_notes": null,
+    "created_at": "2026-04-25 13:23:00.307895+00"
+  }
+]

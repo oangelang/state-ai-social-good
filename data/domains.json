@@ -1,0 +1,98 @@
+[
+  {
+    "id": "ae8859e6-752e-4484-bdb5-9314c245265f",
+    "slug": "climate",
+    "name": "Climate & Environment",
+    "sdgs": ["13", "15"],
+    "deployed_count": 14,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "7f38da61-6721-47a3-b125-2f774e967f61",
+    "slug": "equity",
+    "name": "Economic Equity",
+    "sdgs": ["1", "8", "10"],
+    "deployed_count": 9,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "c51d8f84-2ef0-47fa-ae27-9808c5dd1cdb",
+    "slug": "education",
+    "name": "Education & Access",
+    "sdgs": ["4", "10"],
+    "deployed_count": 17,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "1a2fd47c-698b-4608-9478-a4a6f7718607",
+    "slug": "energy",
+    "name": "Energy & Materials",
+    "sdgs": ["7", "9"],
+    "deployed_count": 7,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "1cf2ee52-26b6-4ac7-b485-484bfc11fdfc",
+    "slug": "food",
+    "name": "Food & Agriculture",
+    "sdgs": ["2", "15"],
+    "deployed_count": 11,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "a10fda7a-47da-4d6f-a875-d01bd017c339",
+    "slug": "health",
+    "name": "Health & Medicine",
+    "sdgs": ["3", "10"],
+    "deployed_count": 22,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "d3d96828-addf-413b-a226-6aca5d6b4c80",
+    "slug": "humanitarian",
+    "name": "Humanitarian Response",
+    "sdgs": ["11", "16"],
+    "deployed_count": 11,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  },
+  {
+    "id": "af511a07-f19d-4320-9833-b8da20ab47a9",
+    "slug": "ocean",
+    "name": "Ocean & Water",
+    "sdgs": ["6", "14"],
+    "deployed_count": 8,
+    "synthesis_tried": null,
+    "synthesis_cautions": null,
+    "synthesis_open": null,
+    "last_updated": "2026-04-25 13:22:47.350631+00",
+    "status": "published"
+  }
+]
